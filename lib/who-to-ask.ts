@@ -31,7 +31,7 @@ const PEOPLE: Omit<AskPerson, "topics">[] = [
     groups: [{ items: ["Lunch changes", "Medication", "Missing or hurt student"] }],
   },
   {
-    who: "Lead Guards", role: "Derek Ghee (Maiden Ln) · Sugey Castillo (Early Years)",
+    who: "Lead Guard", role: "Derek Ghee (Maiden Ln)",
     summary: "Doors and searches on the day.",
     groups: [{ items: ["Missing student search", "Door and building security"] }],
   },

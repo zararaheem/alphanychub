@@ -189,7 +189,7 @@ export const GUIDES: Record<string, Guide> = {
           "Security clearance for off-campus trips (or the trip lead runs it on the Off-Campus board)",
           "Visitor exceptions and anything outside normal check-in",
           "Security incidents, concerns and follow-ups",
-          "Zara Raheem, Emergency Coordinator, coordinates with the Lead Guards (Derek Ghee, Maiden Ln; Sugey Castillo, Early Years / William St) and building security",
+          "Zara Raheem, Emergency Coordinator, coordinates with the Lead Guard (Derek Ghee, Maiden Ln) and building security",
         ],
       },
       {
@@ -198,7 +198,7 @@ export const GUIDES: Record<string, Guide> = {
         steps: [
           "Immediate danger? Call 911 first.",
           "Check your roster to confirm who's missing. Don't leave your group to search.",
-          "Contact your Campus Coordinator: Julianne Braime (Maiden Ln) or Emerly Campusano (Early Years). Or contact the Lead Guard: Derek Ghee (Maiden Ln) or Sugey Castillo (Early Years).",
+          "Contact your Campus Coordinator: Julianne Braime (Maiden Ln) or Emerly Campusano (Early Years). At Maiden Ln you can also contact the Lead Guard, Derek Ghee.",
           "Guards and searchers look for the student. Stay with the rest of your group.",
           "The DoP (Dean of Parents, Terrence McMullen) handles all parent messages. Don't contact families yourself.",
         ],
