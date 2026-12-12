@@ -14,6 +14,8 @@ const GROUPS: { id: StaffCampus; label: string }[] = [
   { id: "unassigned", label: "Not assigned yet" },
 ];
 
+// Absolute links so they still work when tapped inside a saved PDF.
+const SITE = "https://nychub.vercel.app";
 const printed = () => new Date().toLocaleDateString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", year: "numeric" });
 const tel = (p: string) => `tel:${p.replace(/[^\d+]/g, "")}`;
 
@@ -34,7 +36,10 @@ export default async function StaffContacts() {
     <main className="page sheet contact-sheet">
       <div className="between no-print" style={{ alignItems: "center" }}>
         <Link href="/staff" className="back-link">← Staff</Link>
-        <PrintButton />
+        <div className="row" style={{ gap: 8 }}>
+          <a href="/staff/contacts/vcard" className="btn sm outline" download>Save all to phone (vCard)</a>
+          <PrintButton />
+        </div>
       </div>
       <header className="sheet-head">
         <div className="stack-sm" style={{ gap: 4 }}>
@@ -42,6 +47,7 @@ export default async function StaffContacts() {
           <h1>Staff contact sheet</h1>
         </div>
         <p className="sheet-intro">Everyone&apos;s role, phone and email. Keep it private: don&apos;t share outside Alpha. In an emergency, call 911 first.</p>
+        <p className="sheet-intro sheet-vcard">Save to your phone: tap a name for that person&apos;s contact card, or <a href={`${SITE}/staff/contacts/vcard`}>save everyone at once</a>.</p>
       </header>
       {sections.map((g) => {
         const rows = [...g.rows].sort(byName);
@@ -54,7 +60,7 @@ export default async function StaffContacts() {
               <tbody>
                 {rows.map((s) => (
                   <tr key={s.id}>
-                    <td><b>{s.name}</b></td>
+                    <td>{s.phone || s.email ? <a href={`${SITE}/staff/contacts/vcard?id=${s.id}`} className="vc-name" title="Save contact card"><b>{s.name}</b></a> : <b>{s.name}</b>}</td>
                     <td>{(isOps(s) ? [s.title, s.campus === "unassigned" ? null : CAMPUS_LABEL[s.campus]] : [s.title, s.team]).filter((x) => x && x !== "Alpha").join(" · ")}</td>
                     <td className="nowrap">{s.phone ? <a href={tel(s.phone)}>{s.phone}</a> : <span className="sheet-note">–</span>}</td>
                     <td>{s.email ? <a href={`mailto:${s.email}`}>{s.email}</a> : <span className="sheet-note">–</span>}</td>
