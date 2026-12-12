@@ -3,6 +3,7 @@ import { requireMember } from "@/lib/access";
 import { getStaff } from "@/lib/data";
 import { PrintButton } from "@/components/print-button";
 import type { StaffCampus, StaffMember } from "@/lib/types";
+import { CAMPUS_LABEL } from "@/lib/campus";
 
 // Printable staff contact sheet: everyone's role, phone and email by campus.
 // Staff only (signed in); prints or saves as PDF from the browser.
@@ -22,6 +23,12 @@ export default async function StaffContacts() {
   await requireMember();
   const staff = await getStaff(null);
   const byName = (a: StaffMember, b: StaffMember) => a.name.localeCompare(b.name);
+  // Guards and porters get their own section, whatever campus they cover.
+  const isOps = (s: StaffMember) => s.team === "Security" || s.team === "Support";
+  const sections = [
+    ...GROUPS.map((g) => ({ key: g.id, label: g.label, rows: staff.filter((s) => s.campus === g.id && !isOps(s)) })),
+    { key: "ops", label: "Security & Support", rows: staff.filter(isOps) },
+  ];
 
   return (
     <main className="page sheet contact-sheet">
@@ -36,11 +43,11 @@ export default async function StaffContacts() {
         </div>
         <p className="sheet-intro">Everyone&apos;s role, phone and email. Keep it private: don&apos;t share outside Alpha. In an emergency, call 911 first.</p>
       </header>
-      {GROUPS.map((g) => {
-        const rows = staff.filter((s) => s.campus === g.id).sort(byName);
+      {sections.map((g) => {
+        const rows = [...g.rows].sort(byName);
         if (!rows.length) return null;
         return (
-          <section key={g.id} className="sheet-sec">
+          <section key={g.key} className="sheet-sec">
             <h2>{g.label} ({rows.length})</h2>
             <table className="sheet-table">
               <thead><tr><th>Name</th><th>Role</th><th>Phone</th><th>Email</th></tr></thead>
@@ -48,7 +55,7 @@ export default async function StaffContacts() {
                 {rows.map((s) => (
                   <tr key={s.id}>
                     <td><b>{s.name}</b></td>
-                    <td>{[s.title, s.team].filter((x) => x && x !== "Alpha").join(" · ")}</td>
+                    <td>{(isOps(s) ? [s.title, s.campus === "unassigned" ? null : CAMPUS_LABEL[s.campus]] : [s.title, s.team]).filter((x) => x && x !== "Alpha").join(" · ")}</td>
                     <td className="nowrap">{s.phone ? <a href={tel(s.phone)}>{s.phone}</a> : <span className="sheet-note">–</span>}</td>
                     <td>{s.email ? <a href={`mailto:${s.email}`}>{s.email}</a> : <span className="sheet-note">–</span>}</td>
                   </tr>
